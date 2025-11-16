@@ -5,6 +5,10 @@ import productsRouter from "./router/products.router.js";
 import cartRouter from "./router/carts.router.js";
 import viewsRouter from "./router/views.router.js";
 import SessionRouter from "./router/session.router.js";
+import financeRouter from "./router/finance.router.js";
+import budgetRouter from "./router/budget.router.js";
+import goalRouter from "./router/goal.router.js";
+import accountRouter from "./router/account.router.js";
 import { __dirname } from "./utils.js";
 import mongoose from "./config.js";
 import session from "express-session";
@@ -53,6 +57,10 @@ app.use("/api/products", productsRouter);
 app.use("/api/carts", cartRouter);
 app.use("/api/sessions",SessionRouter)
 app.use('/auth', AuthRouter);
+app.use("/api/finance", financeRouter);
+app.use("/api/budgets", budgetRouter);
+app.use("/api/goals", goalRouter);
+app.use("/api/accounts", accountRouter);
 app.use("/", viewsRouter);
 
 //socket.io
